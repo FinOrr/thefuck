@@ -106,49 +106,27 @@ Reading package lists... Done
 
 ## Requirements
 
-- python (3.5+)
-- pip
-- python-dev
+- Python 3.12+
+- pipx or pip
+- Unix-like shell: bash, zsh, fish, tcsh, or a compatible fallback
 
 ##### [Back to Contents](#contents)
 
 ## Installation
 
-On macOS or Linux, you can install *The Fuck* via [Homebrew][homebrew]:
+This modernized fork supports Unix-like systems and Python 3.12+. The recommended install method is `pipx` from this GitHub fork or from a wheel attached to a GitHub release:
 
 ```bash
-brew install thefuck
+pipx install git+https://github.com/your-org/thefuck.git
 ```
 
-On Ubuntu / Mint, install *The Fuck* with the following commands:
-```bash
-sudo apt update
-sudo apt install python3-dev python3-pip python3-setuptools
-pip3 install thefuck --user
-```
-
-On FreeBSD, install *The Fuck* with the following commands:
-```bash
-pkg install thefuck
-```
-
-On ChromeOS, install *The Fuck* using [chromebrew](https://github.com/skycocker/chromebrew) with the following command:
-```bash
-crew install thefuck
-```
-
-On Arch based systems, install *The Fuck* with the following command:
-```
-sudo pacman -S thefuck
-```
-
-On other systems, install *The Fuck*  by using `pip`:
+For a local checkout:
 
 ```bash
-pip install thefuck
+pipx install .
 ```
 
-[Alternatively, you may use an OS package manager (OS X, Ubuntu, Arch).](https://github.com/nvbn/thefuck/wiki/Installation)
+PyPI publishing under the `thefuck` name is not part of this fork's release flow unless package ownership changes later.
 
 <a href='#manual-installation' name='manual-installation'>#</a>
 It is recommended that you place this command in your `.bash_profile`,
@@ -160,7 +138,7 @@ eval $(thefuck --alias)
 eval $(thefuck --alias FUCK)
 ```
 
-[Or in your shell config (Bash, Zsh, Fish, Powershell, tcsh).](https://github.com/nvbn/thefuck/wiki/Shell-aliases)
+[Or in your shell config (Bash, Zsh, Fish, tcsh).](https://github.com/your-org/thefuck/wiki/Shell-aliases)
 
 Changes are only available in a new shell session. To make changes immediately
 available, run `source ~/.bashrc` (or your shell config file like `.zshrc`).
@@ -182,7 +160,7 @@ fuck -r
 ## Updating
 
 ```bash
-pip3 install thefuck --upgrade
+pipx upgrade thefuck
 ```
 
 **Note: Alias functionality was changed in v1.34 of *The Fuck***
@@ -190,7 +168,7 @@ pip3 install thefuck --upgrade
 ## Uninstall
 
 To remove *The Fuck*, reverse the installation process:
-- erase or comment *thefuck* alias line from your Bash, Zsh, Fish, Powershell, tcsh, ... shell config
+- erase or comment *thefuck* alias line from your Bash, Zsh, Fish, tcsh, ... shell config
 - use your package manager (brew, pip3, pkg, crew, pip) to uninstall the binaries
 
 ## How it works
@@ -429,9 +407,9 @@ priority = 1000  # Lower first, default is 1000
 requires_output = True
 ```
 
-[More examples of rules](https://github.com/nvbn/thefuck/tree/master/thefuck/rules),
-[utility functions for rules](https://github.com/nvbn/thefuck/tree/master/thefuck/utils.py),
-[app/os-specific helpers](https://github.com/nvbn/thefuck/tree/master/thefuck/specific/).
+[More examples of rules](https://github.com/your-org/thefuck/tree/master/thefuck/rules),
+[utility functions for rules](https://github.com/your-org/thefuck/tree/master/thefuck/utils.py),
+[app/os-specific helpers](https://github.com/your-org/thefuck/tree/master/thefuck/specific/).
 
 ##### [Back to Contents](#contents)
 
@@ -516,7 +494,7 @@ thefuck_contrib_foo
       *third-party rules*
     __init__.py
     *third-party-utils*
-  setup.py
+  pyproject.toml
 ```
 
 *The Fuck* will find rules located in the `rules` module.
@@ -552,15 +530,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md)
 Project License can be found [here](LICENSE.md).
 
 
-[version-badge]:   https://img.shields.io/pypi/v/thefuck.svg?label=version
-[version-link]:    https://pypi.python.org/pypi/thefuck/
-[workflow-badge]:  https://github.com/nvbn/thefuck/workflows/Tests/badge.svg
-[workflow-link]:   https://github.com/nvbn/thefuck/actions?query=workflow%3ATests
-[coverage-badge]:  https://img.shields.io/coveralls/nvbn/thefuck.svg
-[coverage-link]:   https://coveralls.io/github/nvbn/thefuck
+[version-badge]:   https://img.shields.io/github/v/release/nvbn/thefuck?label=version
+[version-link]:    https://github.com/your-org/thefuck/releases
+[workflow-badge]:  https://github.com/your-org/thefuck/workflows/Tests/badge.svg
+[workflow-link]:   https://github.com/your-org/thefuck/actions?query=workflow%3ATests
+[coverage-badge]:  https://img.shields.io/coveralls/your-org/thefuck.svg
+[coverage-link]:   https://coveralls.io/github/your-org/thefuck
 [license-badge]:   https://img.shields.io/badge/license-MIT-007EC7.svg
-[examples-link]:   https://raw.githubusercontent.com/nvbn/thefuck/master/example.gif
-[instant-mode-gif-link]:   https://raw.githubusercontent.com/nvbn/thefuck/master/example_instant_mode.gif
+[examples-link]:   example.gif
+[instant-mode-gif-link]:   example_instant_mode.gif
 [homebrew]:        https://brew.sh/
 
 ##### [Back to Contents](#contents)

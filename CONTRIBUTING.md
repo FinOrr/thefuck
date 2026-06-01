@@ -4,12 +4,12 @@ can to fix that. Actually, maybe we already have, so first thing to do is to
 update The Fuck and see if the bug is still there.
 
 If it is (sorry again), check if the problem has not already been reported and
-if not, just open an issue on [GitHub](https://github.com/nvbn/thefuck) with
+if not, just open an issue on [GitHub](https://github.com/your-org/thefuck) with
 the following basic information:
   - the output of `thefuck --version` (something like `The Fuck 3.1 using
-    Python 3.5.0`);
-  - your shell and its version (`bash`, `zsh`, *Windows PowerShell*, etc.);
-  - your system (Debian 7, ArchLinux, Windows, etc.);
+    Python 3.12.0 or newer`);
+  - your shell and its version (`bash`, `zsh`, `fish`, `tcsh`, etc.);
+  - your system (Debian, Arch Linux, macOS, etc.);
   - how to reproduce the bug;
   - the output of The Fuck with `THEFUCK_DEBUG=true` exported (typically execute
     `export THEFUCK_DEBUG=true` in your shell before The Fuck);
@@ -21,7 +21,7 @@ It's only with enough information that we can do something to fix the problem.
 
 # Make a pull request
 We gladly accept pull request on the [official
-repository](https://github.com/nvbn/thefuck) for new rules, new features, bug
+repository](https://github.com/your-org/thefuck) for new rules, new features, bug
 fixes, etc.
 
 # Developing
@@ -39,7 +39,7 @@ Install `The Fuck` for development:
 
 ```bash
 pip install -r requirements.txt
-python setup.py develop
+python -m pip install -e .[dev]
 ```
 
 Run code style checks:
@@ -60,11 +60,10 @@ Run unit and functional tests (requires docker):
 pytest --enable-functional
 ```
 
-For sending package to pypi:
+For building GitHub release artifacts:
 
 ```bash
-sudo apt-get install pandoc
-./release.py
+python -m build
 ```
 
 ## Develop using Dev Container
@@ -77,7 +76,6 @@ To use the container you require:
 - [Docker](https://www.docker.com/products/docker-desktop)
 - [VSCode](https://code.visualstudio.com/)
 - [VSCode Remote Development Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
-- [Windows Users Only]: [Installation of WSL2 and configuration of Docker to use it](https://docs.docker.com/docker-for-windows/wsl/)
 
 Full notes about [installation are here](https://code.visualstudio.com/docs/remote/containers#_installation)
 
