@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thefuck"
+version = "4.0.0"
+description = "Corrects errors in previous console commands"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    {name = "Vladimir Iakovlev", email = "nvbn.rm@gmail.com"},
+]
+dependencies = [
+    "colorama",
+    "decorator",
+    "psutil",
+    "pyte",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build",
+    "flake8",
+    "mock",
+    "pexpect",
+    "pytest",
+    "pytest-benchmark",
+    "pytest-docker-pexpect",
+    "pytest-mock",
+    "twine",
+]
+
+[project.scripts]
+thefuck = "thefuck.entrypoints.main:main"
+fuck = "thefuck.entrypoints.not_configured:main"
+
+[tool.setuptools.packages.find]
+exclude = ["tests", "tests.*"]
